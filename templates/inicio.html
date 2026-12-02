@@ -1,0 +1,291 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio | TechFix Soporte - Servicio Técnico Computacional{% endblock %}
+
+{% block content %}
+<!-- Hero Section Principal -->
+<section class="py-5" style="background: radial-gradient(100% 100% at 50% 0%, #f1f5f9 0%, #f8fafc 100%); border-bottom: 1px solid #e2e8f0;">
+    <div class="container py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white border border-secondary-subtle shadow-sm mb-3">
+                    <span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                    <span class="small fw-semibold text-secondary">Laboratorio Oficial TechFix &middot; Santiago, Chile</span>
+                </div>
+                <h1 class="display-5 fw-bold text-dark lh-tight mb-3">
+                    Servicio Técnico Especializado en <span class="text-primary">Computación y Redes</span>
+                </h1>
+                <p class="text-secondary lead fs-6 mb-4">
+                    Diagnóstico osciloscópico de placas madre, optimización de sistemas operativos, recuperación forense de datos y configuración de redes empresariales. Todo respaldado con garantía escrita.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'servicios' %}" class="btn btn-primary px-4 py-2.5 rounded-pill fw-semibold shadow-sm">
+                        <i class="bi bi-tools me-1"></i> Ver Catálogo Completo
+                    </a>
+                    <a href="{% url 'cotizador' %}" class="btn btn-outline-primary px-4 py-2.5 rounded-pill fw-semibold">
+                        <i class="bi bi-calculator me-1"></i> Calcular Presupuesto
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <!-- Tarjeta destacada con información del laboratorio -->
+                <div class="card border-0 shadow-lg" style="border-radius: 20px; background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%); color: white;">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="rounded-3 p-2 d-flex align-items-center justify-content-center" style="background: rgba(56, 189, 248, 0.2); width: 48px; height: 48px;">
+                                <i class="bi bi-shield-check text-info fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0 text-white">Garantía Escrita</h5>
+                                <small class="text-info">6 Meses en Reparaciones</small>
+                            </div>
+                        </div>
+                        <p class="small text-light opacity-75 mb-4">
+                            Utilizamos instrumental de precisión, soldadura microelectrónica y repuestos originales de marcas líderes como Dell, HP, Lenovo, ASUS y Apple.
+                        </p>
+                        <div class="d-flex flex-column gap-2 small">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <span>Diagnóstico en menos de 24 horas</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <span>Atención de urgencia express disponible</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-check-circle-fill text-success"></i>
+                                <span>Presupuesto transparente sin cobros ocultos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Panel de Estadísticas Técnicas (Lógica de Python en acción) -->
+<section class="py-5 bg-white border-bottom">
+    <div class="container">
+        <div class="text-center mb-4">
+            <span class="badge bg-primary-subtle text-primary border rounded-pill px-3 py-1.5 fw-semibold mb-2">
+                Métricas del Laboratorio en Tiempo Real
+            </span>
+            <h2 class="h3 fw-bold text-dark">Información Calculada desde el Sistema</h2>
+            <p class="text-secondary small">Datos procesados mediante lógica de programación Python y paquete humanize</p>
+        </div>
+
+        <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4 text-center">
+            <!-- Estadística 1: Total de Servicios -->
+            <div class="col">
+                <div class="p-4 rounded-4 border bg-light h-100 transition-hover">
+                    <div class="text-primary mb-2">
+                        <i class="bi bi-hdd-stack fs-1"></i>
+                    </div>
+                    <h3 class="display-6 fw-bold text-dark mb-1">{{ total_servicios }}</h3>
+                    <p class="text-secondary small fw-medium mb-0">Servicios Técnicos Activos</p>
+                </div>
+            </div>
+
+            <!-- Estadística 2: Servicios Urgentes -->
+            <div class="col">
+                <div class="p-4 rounded-4 border bg-light h-100 transition-hover">
+                    <div class="text-danger mb-2">
+                        <i class="bi bi-lightning-charge-fill fs-1"></i>
+                    </div>
+                    <h3 class="display-6 fw-bold text-danger mb-1">{{ contador_urgentes }}</h3>
+                    <p class="text-secondary small fw-medium mb-0">Atenciones Urgentes de Guardia</p>
+                </div>
+            </div>
+
+            <!-- Estadística 3: Precio Promedio -->
+            <div class="col">
+                <div class="p-4 rounded-4 border bg-light h-100 transition-hover">
+                    <div class="text-success mb-2">
+                        <i class="bi bi-graph-up-arrow fs-1"></i>
+                    </div>
+                    <h3 class="h2 fw-bold text-dark mb-1">{{ precio_promedio }}</h3>
+                    <p class="text-secondary small fw-medium mb-0">Precio Promedio de Taller (CLP)</p>
+                </div>
+            </div>
+
+            <!-- Estadística 4: Precio Inicial -->
+            <div class="col">
+                <div class="p-4 rounded-4 border bg-light h-100 transition-hover">
+                    <div class="text-info mb-2">
+                        <i class="bi bi-tag-fill fs-1"></i>
+                    </div>
+                    <h3 class="h2 fw-bold text-dark mb-1">{{ precio_minimo }}</h3>
+                    <p class="text-secondary small fw-medium mb-0">Tarifa Inicial Más Accesible</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Áreas de Especialización Técnica -->
+<section class="py-5" style="background-color: #f8fafc;">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+            <div>
+                <span class="badge bg-info-subtle text-info border rounded-pill px-3 py-1.5 fw-semibold mb-2">
+                    Especialidades
+                </span>
+                <h2 class="h3 fw-bold text-dark mb-1">Nuestras 4 Áreas Técnicas</h2>
+                <p class="text-secondary small mb-0">Selecciona un área para consultar los servicios específicos</p>
+            </div>
+            <a href="{% url 'servicios' %}" class="btn btn-outline-secondary btn-sm rounded-pill mt-3 mt-md-0">
+                Ver Todo el Catálogo <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-4">
+            <!-- Hardware -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-3 transition-hover">
+                    <div class="card-body">
+                        <div class="service-icon-wrapper mb-3" style="width: 50px; height: 50px; background: #eff6ff; color: #1d4ed8; border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem;">
+                            <i class="bi bi-motherboard"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Hardware</h5>
+                        <p class="text-secondary small mb-3">
+                            Reparación de placas madre, cambio de pantallas, teclados, ensamble de computadores y mantención térmica.
+                        </p>
+                        <a href="{% url 'servicios' %}?categoria=Hardware" class="text-primary small fw-semibold text-decoration-none">
+                            Ver servicios de Hardware &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Software -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-3 transition-hover">
+                    <div class="card-body">
+                        <div class="service-icon-wrapper mb-3" style="width: 50px; height: 50px; background: #f5f3ff; color: #6d28d9; border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem;">
+                            <i class="bi bi-window-stack"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Software</h5>
+                        <p class="text-secondary small mb-3">
+                            Instalación limpia de Windows y macOS, desinfección de malware/ransomware y optimización de rendimiento.
+                        </p>
+                        <a href="{% url 'servicios' %}?categoria=Software" class="text-primary small fw-semibold text-decoration-none">
+                            Ver servicios de Software &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Datos -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-3 transition-hover">
+                    <div class="card-body">
+                        <div class="service-icon-wrapper mb-3" style="width: 50px; height: 50px; background: #ecfdf5; color: #047857; border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem;">
+                            <i class="bi bi-database-fill-gear"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Datos & Backups</h5>
+                        <p class="text-secondary small mb-3">
+                            Recuperación forense de discos dañados, migración a SSD NVMe de alta velocidad y esquemas de copias seguras.
+                        </p>
+                        <a href="{% url 'servicios' %}?categoria=Datos" class="text-primary small fw-semibold text-decoration-none">
+                            Ver servicios de Datos &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Redes -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-3 transition-hover">
+                    <div class="card-body">
+                        <div class="service-icon-wrapper mb-3" style="width: 50px; height: 50px; background: #fffbeb; color: #b45309; border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem;">
+                            <i class="bi bi-router-fill"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Redes & Wi-Fi</h5>
+                        <p class="text-secondary small mb-3">
+                            Cableado estructurado Cat6, solución a caídas de red, configuración de firewalls y sistemas de malla Wi-Fi Mesh.
+                        </p>
+                        <a href="{% url 'servicios' %}?categoria=Redes" class="text-primary small fw-semibold text-decoration-none">
+                            Ver servicios de Redes &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Servicios Destacados (Ciclo for de Django) -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+            <div>
+                <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-3 py-1.5 fw-semibold mb-2">
+                    Catálogo
+                </span>
+                <h2 class="h3 fw-bold text-dark mb-0">Servicios Técnicos Más Solicitados</h2>
+            </div>
+            <a href="{% url 'servicios' %}" class="btn btn-primary rounded-pill px-4 mt-3 mt-md-0 fw-semibold">
+                Ver los {{ total_servicios }} Servicios Disponibles
+            </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            {% for servicio in servicios_destacados %}
+            <div class="col">
+                <div class="card h-100 border rounded-4 shadow-sm p-3 d-flex flex-column transition-hover">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-light text-secondary border rounded-pill px-2.5 py-1 small">
+                            {{ servicio.categoria }}
+                        </span>
+                        {% if servicio.urgente %}
+                        <span class="badge bg-danger rounded-pill px-2 py-0.5 small text-white">
+                            <i class="bi bi-lightning-fill"></i> Urgente
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="my-2">
+                        <i class="bi {{ servicio.icono|default:'bi-tools' }} fs-3 text-primary"></i>
+                    </div>
+                    <h6 class="fw-bold text-dark mb-2">{{ servicio.titulo }}</h6>
+                    <p class="text-secondary small flex-grow-1 mb-3" style="font-size: 0.82rem; line-height: 1.45;">
+                        {{ servicio.descripcion|truncatewords:15 }}
+                    </p>
+                    <div class="pt-2 border-top d-flex justify-content-between align-items-center">
+                        <div>
+                            <span class="text-muted small d-block" style="font-size: 0.7rem;">Desde</span>
+                            <span class="fw-bold text-dark">{{ servicio.precio_formateado }} CLP</span>
+                        </div>
+                        <a href="{% url 'cotizador' %}?servicio_id={{ servicio.id }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                            Cotizar
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-4">
+                <p class="text-muted">No hay servicios destacados para mostrar.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Llamado a la Acción Final -->
+<section class="py-5" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: white;">
+    <div class="container text-center py-3">
+        <h2 class="display-6 fw-bold mb-3">¿Tu equipo informático presenta fallas hoy?</h2>
+        <p class="lead fs-6 text-light opacity-90 mx-auto mb-4" style="max-width: 650px;">
+            Tráelo a nuestro taller o solicita una visita técnica en terreno. Realizamos cotizaciones transparentes y diagnósticos certificados.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'cotizador' %}" class="btn btn-light text-primary px-4 py-2.5 rounded-pill fw-bold shadow">
+                <i class="bi bi-calculator-fill me-1"></i> Cotizar Presupuesto Online
+            </a>
+            <a href="{% url 'contacto' %}" class="btn btn-outline-light px-4 py-2.5 rounded-pill fw-semibold">
+                <i class="bi bi-envelope-fill me-1"></i> Contactar a Mesa de Ayuda
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

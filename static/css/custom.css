@@ -1,0 +1,70 @@
+/* ==========================================================================
+   TechFix Soporte - Estilos Personalizados
+   Evaluación N.º 1 Back-End INACAP
+   ========================================================================== */
+
+/* Colores de marca y variables globales */
+:root {
+    --tf-primary: #0284c7;
+    --tf-primary-dark: #0369a1;
+    --tf-primary-light: #e0f2fe;
+    --tf-secondary: #0f172a;
+    --tf-accent: #2563eb;
+    --tf-bg-surface: #f8fafc;
+    --tf-card-bg: #ffffff;
+    --tf-border: #e2e8f0;
+    --tf-text-main: #1e293b;
+    --tf-text-muted: #64748b;
+}
+
+/* Transiciones suaves */
+.transition-hover {
+    transition: all 0.25s ease-in-out;
+}
+
+.transition-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+}
+
+/* Tarjeta de resumen de cotización */
+.card-cotizacion {
+    border-radius: 16px;
+    border: 1px solid #bfdbfe;
+    background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.15);
+}
+
+/* Tabla de desglose de presupuesto */
+.tabla-presupuesto th {
+    background-color: #f1f5f9;
+    color: #334155;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Insignias de categorías */
+.badge-cat-hardware {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.badge-cat-software {
+    background-color: #f5f3ff;
+    color: #6d28d9;
+    border: 1px solid #ddd6fe;
+}
+
+.badge-cat-datos {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.badge-cat-redes {
+    background-color: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}

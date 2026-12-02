@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block title %}Nosotros y Laboratorio Técnico | TechFix Soporte{% endblock %}
+
+{% block content %}
+<!-- Cabecera Institucional -->
+<section class="py-5" style="background: radial-gradient(100% 100% at 50% 0%, #f1f5f9 0%, #f8fafc 100%); border-bottom: 1px solid #e2e8f0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white border border-secondary-subtle shadow-sm mb-3">
+                    <span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                    <span class="small fw-semibold text-secondary">TechFix Soporte Computacional &middot; Más de 8 años de experiencia</span>
+                </div>
+                <h1 class="display-6 fw-bold text-dark mb-2">Conoce Nuestro Laboratorio Técnico</h1>
+                <p class="text-secondary lead fs-6 mb-0">
+                    Especialistas en ingeniería electrónica aplicada a la informática, recuperación de información y conectividad de alto rendimiento.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="{% url 'contacto' %}" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold shadow-sm">
+                    <i class="bi bi-geo-alt-fill me-1"></i> Visitar Taller
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Misión, Visión e Historia -->
+<section class="py-5 bg-white border-bottom">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <span class="badge bg-primary-subtle text-primary border rounded-pill px-3 py-1.5 fw-semibold mb-2">
+                    Nuestra Identidad
+                </span>
+                <h2 class="h3 fw-bold text-dark mb-3">Compromiso con la Precisión y la Transparencia</h2>
+                <p class="text-secondary mb-3">
+                    TechFix Soporte nació como un taller especializado en reparación de placa madre y soluciones a nivel componente electrónico para prolongar la vida útil de computadores de escritorio, portátiles y servidores corporativos.
+                </p>
+                <p class="text-secondary mb-4">
+                    Creemos en una atención clara: presupuestos previos detallados, sin cargos ocultos, respaldados por un catálogo digital de <strong>{{ total_servicios }} servicios técnicos especializados</strong>.
+                </p>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="border rounded-3 p-3 bg-light">
+                            <h4 class="fw-bold text-primary mb-1">+4.500</h4>
+                            <small class="text-secondary fw-medium">Equipos Reparados</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="border rounded-3 p-3 bg-light">
+                            <h4 class="fw-bold text-success mb-1">6 Meses</h4>
+                            <small class="text-secondary fw-medium">Garantía Escrita</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <!-- Tarjeta con desglose de servicios por categoría calculados en Python -->
+                <div class="card border rounded-4 shadow-sm p-4 bg-light">
+                    <h5 class="fw-bold text-dark mb-3">Distribución de Especialidades Técnicas</h5>
+                    <p class="text-secondary small mb-3">
+                        Total de <strong>{{ total_servicios }} servicios técnicos</strong> registrados y procesados desde el archivo de datos JSON:
+                    </p>
+                    <div class="d-flex flex-column gap-3">
+                        {% for categoria, cantidad in categorias_conteo.items %}
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold text-dark small">
+                                    <i class="bi bi-folder-fill text-primary me-1"></i> Área de {{ categoria }}
+                                </span>
+                                <span class="badge bg-primary rounded-pill px-2.5 py-1 text-white small">
+                                    {{ cantidad }} servicio(s)
+                                </span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-primary" role="progressbar" style="width: {% widthratio cantidad total_servicios 100 %}%;" aria-valuenow="{{ cantidad }}" aria-valuemin="0" aria-valuemax="{{ total_servicios }}"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Protocolo de Atención en 4 Pasos -->
+<section class="py-5" style="background-color: #f8fafc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-3 py-1.5 fw-semibold mb-2">
+                Metodología Profesional
+            </span>
+            <h2 class="h3 fw-bold text-dark">Protocolo de Atención Técnica en 4 Etapas</h2>
+            <p class="text-secondary small">Garantizamos trazabilidad y seguridad para la información de cada cliente</p>
+        </div>
+
+        <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-4">
+            <!-- Paso 1 -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white text-center transition-hover">
+                    <div class="rounded-circle bg-primary-subtle text-primary mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; font-size: 1.5rem; font-weight: 700;">
+                        1
+                    </div>
+                    <h5 class="fw-bold text-dark">Recepción & Registro</h5>
+                    <p class="text-secondary small mb-0">
+                        Checklist físico del equipo, registro fotográfico y generación inmediata de orden de servicio con firma digital.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white text-center transition-hover">
+                    <div class="rounded-circle bg-info-subtle text-info mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; font-size: 1.5rem; font-weight: 700;">
+                        2
+                    </div>
+                    <h5 class="fw-bold text-dark">Diagnóstico Preciso</h5>
+                    <p class="text-secondary small mb-0">
+                        Medición de voltajes con osciloscopio, testeo térmico y escaneo de integridad de discos y memorias RAM.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white text-center transition-hover">
+                    <div class="rounded-circle bg-warning-subtle text-warning mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; font-size: 1.5rem; font-weight: 700;">
+                        3
+                    </div>
+                    <h5 class="fw-bold text-dark">Reparación Certificada</h5>
+                    <p class="text-secondary small mb-0">
+                        Aplicación de soldadura microelectrónica o instalación de repuestos originales con pasta térmica de alto rendimiento.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white text-center transition-hover">
+                    <div class="rounded-circle bg-success-subtle text-success mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 56px; height: 56px; font-size: 1.5rem; font-weight: 700;">
+                        4
+                    </div>
+                    <h5 class="fw-bold text-dark">Pruebas & Entrega</h5>
+                    <p class="text-secondary small mb-0">
+                        Pruebas de estrés continuo durante 3 horas. Entrega al cliente con informe técnico y póliza de garantía escrita.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Certificaciones del Equipo -->
+<section class="py-5 bg-white">
+    <div class="container text-center">
+        <h4 class="fw-bold text-dark mb-4">Certificaciones Técnicas de Nuestro Equipo</h4>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill fw-medium">
+                <i class="bi bi-shield-check text-success me-1"></i> Cisco CCNA Routing & Switching
+            </span>
+            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill fw-medium">
+                <i class="bi bi-shield-check text-success me-1"></i> CompTIA A+ Certified Technician
+            </span>
+            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill fw-medium">
+                <i class="bi bi-shield-check text-success me-1"></i> IPC A-610 Micro-soldering
+            </span>
+            <span class="badge bg-light text-secondary border px-3 py-2 rounded-pill fw-medium">
+                <i class="bi bi-shield-check text-success me-1"></i> Microsoft Certified Solutions Associate
+            </span>
+        </div>
+    </div>
+</section>
+{% endblock %}

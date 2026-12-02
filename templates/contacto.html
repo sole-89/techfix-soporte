@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacto y Mesa de Ayuda | TechFix Soporte{% endblock %}
+
+{% block content %}
+<!-- Cabecera de Contacto -->
+<section class="py-5" style="background: radial-gradient(100% 100% at 50% 0%, #f1f5f9 0%, #f8fafc 100%); border-bottom: 1px solid #e2e8f0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white border border-secondary-subtle shadow-sm mb-3">
+                    <span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                    <span class="small fw-semibold text-secondary">Atención Inmediata &middot; Canales Oficiales</span>
+                </div>
+                <h1 class="display-6 fw-bold text-dark mb-2">Mesa de Ayuda y Contacto Técnico</h1>
+                <p class="text-secondary lead fs-6 mb-0">
+                    Comunícate con nuestro equipo para agendar visitas a domicilio, ingresar equipos a taller o resolver dudas técnicas.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="https://wa.me/56912345678?text=Hola%20TechFix,%20necesito%20asistencia%20técnica" target="_blank" rel="noopener" class="btn btn-success rounded-pill px-4 py-2.5 fw-semibold shadow-sm d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-whatsapp fs-5"></i>
+                    <span>Escribir por WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Formulario y Canales de Información -->
+<section class="py-5" style="background-color: #f8fafc;">
+    <div class="container">
+        <div class="row g-4">
+            
+            <!-- Columna Izquierda: Formulario de Contacto Directo -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white h-100">
+                    <h4 class="fw-bold text-dark mb-2">Envíanos un Mensaje</h4>
+                    <p class="text-secondary small mb-4">
+                        Completa los campos a continuación y un ingeniero técnico evaluará tu caso en menos de 2 horas.
+                    </p>
+
+                    {% if mensaje_enviado %}
+                    <div class="alert alert-success border-0 rounded-3 p-4 mb-4 d-flex align-items-start gap-3 shadow-sm">
+                        <i class="bi bi-check-circle-fill fs-3 text-success mt-1"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1 text-success">¡Consulta Recibida con Éxito!</h5>
+                            <p class="mb-0 small text-success-emphasis">
+                                Muchas gracias, <strong>{{ nombre_contacto }}</strong>. Tu mensaje ha sido registrado correctamente por el sistema. Nos pondremos en contacto contigo a la brevedad.
+                            </p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" action="{% url 'contacto' %}">
+                        {% csrf_token %}
+                        
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="nombre" class="form-label small fw-semibold text-secondary">Nombre y Apellido</label>
+                                <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Ej: Marcela González" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="correo" class="form-label small fw-semibold text-secondary">Correo Electrónico</label>
+                                <input type="email" name="correo" id="correo" class="form-control" placeholder="nombre@ejemplo.com" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="telefono" class="form-label small fw-semibold text-secondary">Teléfono de Contacto</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-secondary">+56 9</span>
+                                    <input type="tel" name="telefono" id="telefono" class="form-control" placeholder="9876 5432" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="modalidad" class="form-label small fw-semibold text-secondary">Modalidad de Atención</label>
+                                <select name="modalidad" id="modalidad" class="form-select">
+                                    <option value="taller">Recepción en Taller Central</option>
+                                    <option value="domicilio">Visita a Domicilio / Oficina</option>
+                                    <option value="urgencia">Urgencia Express (Guardia)</option>
+                                    <option value="remoto">Soporte Remoto</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="mensaje" class="form-label small fw-semibold text-secondary">Descripción de la Falla o Solicitud</label>
+                            <textarea name="mensaje" id="mensaje" rows="4" class="form-control" placeholder="Describe síntomas del equipo: no enciende, pantalla rota, lentitud, recuperación de archivos, etc." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 py-2.5 fw-semibold shadow-sm">
+                            <i class="bi bi-send-fill me-1"></i> Enviar Mensaje Técnico
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Información del Laboratorio -->
+            <div class="col-lg-5">
+                <div class="d-flex flex-column gap-3">
+                    
+                    <!-- Tarjeta Dirección y Horarios -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                        <h5 class="fw-bold text-dark mb-3">
+                            <i class="bi bi-building text-primary me-2"></i> Taller Central
+                        </h5>
+                        <ul class="list-unstyled small d-flex flex-column gap-3 text-secondary mb-0">
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-geo-alt-fill text-danger fs-5 mt-0"></i>
+                                <div>
+                                    <strong class="text-dark d-block">Ubicación:</strong>
+                                    <span>Av. Providencia 1234, Oficina 602, Providencia, Santiago, Chile (Metro Manuel Montt)</span>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-clock-history text-info fs-5 mt-0"></i>
+                                <div>
+                                    <strong class="text-dark d-block">Horarios de Atención:</strong>
+                                    <span>Lunes a Viernes: 08:30 - 20:00 hrs</span><br>
+                                    <span>Sábados: 09:00 - 14:00 hrs</span>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <i class="bi bi-telephone-fill text-success fs-5 mt-0"></i>
+                                <div>
+                                    <strong class="text-dark d-block">Líneas Telefónicas:</strong>
+                                    <span>Mesa Central: +56 9 1234 5678</span><br>
+                                    <span>Fijo Taller: (2) 2345 6789</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Tarjeta Estado del Laboratorio -->
+                    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h6 class="fw-bold text-dark mb-0">Disponibilidad Actual</h6>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-bold">
+                                <i class="bi bi-circle-fill me-1 small"></i> En Operación
+                            </span>
+                        </div>
+                        <p class="text-secondary small mb-3">
+                            Nuestro laboratorio cuenta con instrumental calibrado activo. Tiempo de espera promedio para diagnóstico en mesón: <strong>menos de 20 minutos</strong>.
+                        </p>
+                        <a href="{% url 'cotizador' %}" class="btn btn-outline-primary btn-sm rounded-pill w-100 fw-semibold">
+                            <i class="bi bi-calculator me-1"></i> Calcular Cotización Previa
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

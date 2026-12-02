@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block title %}Cotizador Online de Presupuestos | TechFix Soporte{% endblock %}
+
+{% block content %}
+<!-- Cabecera del Cotizador -->
+<section class="py-5" style="background: radial-gradient(100% 100% at 50% 0%, #f1f5f9 0%, #f8fafc 100%); border-bottom: 1px solid #e2e8f0;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white border border-secondary-subtle shadow-sm mb-3">
+                    <span class="d-inline-block rounded-circle bg-primary" style="width: 8px; height: 8px;"></span>
+                    <span class="small fw-semibold text-secondary">Cálculo Matemático en Python &middot; Sin Base de Datos</span>
+                </div>
+                <h1 class="display-6 fw-bold text-dark mb-2">Cotizador Online de Presupuesto Técnico</h1>
+                <p class="text-secondary lead fs-6 mb-0">
+                    Calcula el valor aproximado de tus mantenciones y reparaciones con descuentos por volumen, convenio de estudiante y desglose de IVA (19%).
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="{% url 'servicios' %}" class="btn btn-outline-secondary rounded-pill px-3 py-2 fw-semibold">
+                    <i class="bi bi-arrow-left me-1"></i> Volver al Catálogo
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contenido del Cotizador y Formulario -->
+<section class="py-5" style="background-color: #f8fafc;">
+    <div class="container">
+        <div class="row g-4">
+            
+            <!-- Columna Izquierda: Formulario de Selección -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <div class="rounded-3 p-2 bg-primary-subtle text-primary">
+                            <i class="bi bi-sliders2-vertical fs-5"></i>
+                        </div>
+                        <h4 class="fw-bold mb-0 text-dark">Configura tu Presupuesto</h4>
+                    </div>
+                    <p class="text-secondary small mb-4">
+                        Elige el servicio técnico requerido y la cantidad de equipos para realizar el cálculo matemático inmediato.
+                    </p>
+
+                    <form method="GET" action="{% url 'cotizador' %}">
+                        <!-- Selección del Servicio -->
+                        <div class="mb-3">
+                            <label for="servicio_id" class="form-label small fw-semibold text-secondary">
+                                <i class="bi bi-tools text-primary me-1"></i> Servicio Técnico
+                            </label>
+                            <select name="servicio_id" id="servicio_id" class="form-select form-select-lg fs-6" required>
+                                <option value="" disabled {% if not servicio_seleccionado_id %}selected{% endif %}>
+                                    -- Selecciona un servicio del catálogo --
+                                </option>
+                                {% for s in servicios %}
+                                <option value="{{ s.id }}" {% if s.id == servicio_seleccionado_id %}selected{% endif %}>
+                                    {{ s.titulo }} &middot; ({{ s.precio_formateado }} CLP)
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- Cantidad de Equipos -->
+                        <div class="mb-3">
+                            <label for="cantidad" class="form-label small fw-semibold text-secondary">
+                                <i class="bi bi-laptop text-primary me-1"></i> Cantidad de Equipos
+                            </label>
+                            <input type="number" 
+                                   name="cantidad" 
+                                   id="cantidad" 
+                                   class="form-control form-control-lg fs-6" 
+                                   value="{{ cantidad_seleccionada }}" 
+                                   min="1" 
+                                   max="20" 
+                                   required>
+                            <div class="form-text small">
+                                <i class="bi bi-info-circle text-info me-1"></i> Descuentos automáticos: 10% por 2 equipos, 15% por 3 o más.
+                            </div>
+                        </div>
+
+                        <!-- Tipo de Cliente / Convenio -->
+                        <div class="mb-4">
+                            <label for="tipo_cliente" class="form-label small fw-semibold text-secondary">
+                                <i class="bi bi-person-badge text-primary me-1"></i> Tipo de Cliente / Convenio
+                            </label>
+                            <select name="tipo_cliente" id="tipo_cliente" class="form-select">
+                                <option value="particular" {% if tipo_cliente_seleccionado == 'particular' %}selected{% endif %}>
+                                    Particular / General
+                                </option>
+                                <option value="estudiante" {% if tipo_cliente_seleccionado == 'estudiante' %}selected{% endif %}>
+                                    Estudiante / Convenio INACAP (10% desc.)
+                                </option>
+                                <option value="empresa" {% if tipo_cliente_seleccionado == 'empresa' %}selected{% endif %}>
+                                    Empresa / PYME (5% desc.)
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Botón de Envío -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-semibold shadow-sm fs-6 py-2.5">
+                                <i class="bi bi-calculator me-1"></i> Calcular Presupuesto en Python
+                            </button>
+                            {% if cotizacion %}
+                            <a href="{% url 'cotizador' %}" class="btn btn-link text-secondary text-decoration-none small text-center">
+                                Limpiar Formulario
+                            </a>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Resultado del Cálculo o Información -->
+            <div class="col-lg-7">
+                {% if cotizacion %}
+                <!-- Tarjeta con el Desglose Matemático -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 bg-white card-cotizacion">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-success rounded-pill px-3 py-1.5 text-white fw-bold">
+                                <i class="bi bi-check-circle-fill me-1"></i> Cálculo Generado
+                            </span>
+                            <span class="text-secondary small">Procesado en views.py</span>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" onclick="window.print();">
+                            <i class="bi bi-printer me-1"></i> Imprimir
+                        </button>
+                    </div>
+
+                    <h4 class="fw-bold text-dark mb-1">{{ cotizacion.servicio.titulo }}</h4>
+                    <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-2.5 py-1 small d-inline-block mb-4">
+                        Categoría: {{ cotizacion.servicio.categoria }}
+                    </span>
+
+                    <!-- Tabla de Desglose Matemático -->
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle bg-white mb-0 tabla-presupuesto">
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="text-secondary w-50">Precio Unitario Base</th>
+                                    <td class="text-end fw-semibold text-dark">{{ cotizacion.precio_unitario }} CLP</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="text-secondary">Cantidad de Equipos</th>
+                                    <td class="text-end fw-semibold text-dark">{{ cotizacion.cantidad }} unidad(es)</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="text-secondary">Subtotal Bruto (Precio &times; Cantidad)</th>
+                                    <td class="text-end fw-semibold text-dark">{{ cotizacion.subtotal }} CLP</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="text-secondary">
+                                        Descuento Aplicado 
+                                        <small class="d-block text-muted fw-normal">{{ cotizacion.motivo_descuento }}</small>
+                                    </th>
+                                    <td class="text-end fw-bold {% if cotizacion.porcentaje_descuento > 0 %}text-success{% else %}text-secondary{% endif %}">
+                                        {% if cotizacion.porcentaje_descuento > 0 %}
+                                            - {{ cotizacion.monto_descuento }} CLP ({{ cotizacion.porcentaje_descuento }}%)
+                                        {% else %}
+                                            $0 CLP (0%)
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="text-secondary">Subtotal Neto con Descuento</th>
+                                    <td class="text-end fw-semibold text-dark">{{ cotizacion.subtotal_neto }} CLP</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="text-secondary">IVA Chileno (19%)</th>
+                                    <td class="text-end fw-semibold text-secondary">+ {{ cotizacion.iva }} CLP</td>
+                                </tr>
+                                <tr class="table-primary border-primary">
+                                    <th scope="row" class="h5 fw-bold text-primary mb-0">Total Estimado Final</th>
+                                    <td class="text-end h4 fw-bold text-primary mb-0">{{ cotizacion.total_final }} CLP</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mensajes Condicionales en Template -->
+                    {% if cotizacion.total_final_num >= 60000 %}
+                    <div class="alert alert-info border-0 rounded-3 d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-credit-card-2-front-fill fs-5 text-info"></i>
+                        <span class="small">
+                            <strong>Facilidad de Pago:</strong> Por superar los $60.000 CLP, este presupuesto califica para pago en 3 cuotas sin interés.
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    {% if cotizacion.porcentaje_descuento >= 15 %}
+                    <div class="alert alert-success border-0 rounded-3 d-flex align-items-center gap-2 mb-4">
+                        <i class="bi bi-tag-fill fs-5 text-success"></i>
+                        <span class="small">
+                            <strong>¡Máximo Ahorro!</strong> Has obtenido el 15% de descuento por volumen de equipos para mantención en laboratorio.
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Acciones Finales -->
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center pt-2">
+                        <a href="https://wa.me/56912345678?text=Hola%20TechFix,%20deseo%20confirmar%20mi%20cotización%20de%20{{ cotizacion.servicio.titulo }}%20por%20un%20total%20de%20{{ cotizacion.total_final }}%20CLP" 
+                           target="_blank" 
+                           rel="noopener" 
+                           class="btn btn-success rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm">
+                            <i class="bi bi-whatsapp"></i> Confirmar por WhatsApp
+                        </a>
+                        <a href="{% url 'contacto' %}" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold">
+                            Solicitar Orden de Ingreso
+                        </a>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- Estado Inicial / Explicación del Funcionamiento -->
+                <div class="card border-0 shadow-sm rounded-4 p-5 bg-white text-center h-100 d-flex flex-column justify-content-center">
+                    <div class="text-primary mb-3">
+                        <i class="bi bi-calculator-fill display-3 opacity-50"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">Simulador de Cotizaciones</h4>
+                    <p class="text-secondary mx-auto mb-4" style="max-width: 480px;">
+                        Selecciona un servicio en el formulario de la izquierda y presiona <strong>Calcular Presupuesto</strong> para ver el desglose matemático procesado por las vistas de Django.
+                    </p>
+
+                    <!-- Esquema de Descuentos Informativo -->
+                    <div class="row g-3 text-start mt-2">
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded-3 bg-light h-100">
+                                <span class="badge bg-primary rounded-pill mb-1">10% OFF</span>
+                                <h6 class="fw-bold mb-1 text-dark">2 Equipos</h6>
+                                <p class="text-secondary small mb-0">Descuento aplicado por ingresar dos computadores.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded-3 bg-light h-100">
+                                <span class="badge bg-success rounded-pill mb-1">15% OFF</span>
+                                <h6 class="fw-bold mb-1 text-dark">3+ Equipos</h6>
+                                <p class="text-secondary small mb-0">Promoción volumen para familias y empresas.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded-3 bg-light h-100">
+                                <span class="badge bg-info rounded-pill mb-1">10% OFF</span>
+                                <h6 class="fw-bold mb-1 text-dark">Estudiantes</h6>
+                                <p class="text-secondary small mb-0">Tarifa preferencial para alumnos de INACAP.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

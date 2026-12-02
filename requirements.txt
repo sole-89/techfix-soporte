@@ -1,0 +1,9 @@
+# ==============================================================================
+# Dependencias del Proyecto TechFix Soporte
+# Evaluación N.º 1 - Programación Back-End (INACAP)
+# ==============================================================================
+Django==6.1.3
+humanize==4.17.0
+asgiref==3.13.0
+sqlparse==0.6.1
+tzdata==2026.6

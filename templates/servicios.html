@@ -1,0 +1,577 @@
+{% extends 'base.html' %}
+
+{% block title %}Servicios Técnicos y Especialidades | TechFix Soporte{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .services-hero {
+        background: radial-gradient(100% 100% at 50% 0%, #f1f5f9 0%, #f8fafc 100%);
+        border-bottom: 1px solid #e2e8f0;
+        padding: 3rem 0 2.5rem;
+    }
+
+    /* Urgent Priority Announcement Banner */
+    .urgent-banner {
+        background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+        border: 1px solid #fecdd3;
+        border-left: 5px solid #e11d48;
+        border-radius: 14px;
+        box-shadow: 0 4px 15px -3px rgba(225, 29, 72, 0.12);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .urgent-banner:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.18);
+    }
+
+    /* Pulse animation for urgent badges */
+    @keyframes pulse-red {
+        0% {
+            box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.6);
+        }
+        70% {
+            box-shadow: 0 0 0 8px rgba(225, 29, 72, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
+        }
+    }
+
+    .pulse-urgent {
+        animation: pulse-red 2s infinite;
+    }
+
+    /* Category Filter Navigation */
+    .filter-btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        background: #ffffff;
+        padding: 0.5rem;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    .filter-btn {
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 0.92rem;
+        padding: 0.6rem 1.25rem;
+        border: 1px solid transparent;
+        transition: all 0.25s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        text-decoration: none;
+    }
+
+    .filter-btn:hover {
+        background-color: #f1f5f9;
+        color: #0f172a;
+    }
+
+    .filter-btn.active {
+        background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+        color: #ffffff !important;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Service Cards Styling */
+    .service-card {
+        background: #ffffff;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.05);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card:hover {
+        transform: translateY(-6px);
+        border-color: #cbd5e1;
+        box-shadow: 0 16px 30px -6px rgba(15, 23, 42, 0.12), 0 6px 12px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    .service-card.is-urgent {
+        border-top: 4px solid #e11d48;
+    }
+
+    .card-top-category {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    /* Category Specific Badges */
+    .badge-hardware {
+        background-color: #eff6ff;
+        color: #1d4ed8;
+        border: 1px solid #bfdbfe;
+    }
+
+    .badge-software {
+        background-color: #f5f3ff;
+        color: #6d28d9;
+        border: 1px solid #ddd6fe;
+    }
+
+    .badge-datos {
+        background-color: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    .badge-redes {
+        background-color: #fffbeb;
+        color: #b45309;
+        border: 1px solid #fde68a;
+    }
+
+    /* Icon box inside card */
+    .service-icon-wrapper {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #0284c7;
+        transition: transform 0.25s ease;
+    }
+
+    .service-card:hover .service-icon-wrapper {
+        transform: scale(1.08);
+        background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+        color: #ffffff;
+        border-color: transparent;
+    }
+
+    .card-title-service {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1.35;
+        margin-bottom: 0.65rem;
+    }
+
+    .card-text-desc {
+        color: #64748b;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        flex-grow: 1;
+        margin-bottom: 1.25rem;
+    }
+
+    .card-price-section {
+        background-color: #f8fafc;
+        border-top: 1px solid #f1f5f9;
+        border-radius: 0 0 18px 18px;
+        padding: 1rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .price-amount {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+    }
+
+    .price-currency {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        margin-left: 2px;
+    }
+
+    /* Empty state card */
+    .empty-state-box {
+        background: #ffffff;
+        border: 2px dashed #cbd5e1;
+        border-radius: 20px;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="services-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-white border border-secondary-subtle shadow-sm mb-3">
+                    <span class="d-inline-block rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                    <span class="small fw-semibold text-secondary">Taller Oficial TechFix &middot; Soporte Especializado</span>
+                </div>
+                <h1 class="display-6 fw-bold text-dark mb-2">Servicios Técnicos de Computación</h1>
+                <p class="text-secondary lead fs-6 mb-0">
+                    Soluciones integrales de hardware, software, respaldo y redes con diagnóstico preciso y garantía escrita.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <a href="#solicitarPresupuestoModal" data-bs-toggle="modal" class="btn btn-primary px-4 py-2.5 rounded-pill shadow-sm fw-semibold">
+                    <i class="bi bi-file-earmark-medical me-1"></i> Solicitar Presupuesto
+                </a>
+            </div>
+        </div>
+
+        <!-- Barra Superior / Alerta de Servicios Urgentes -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="urgent-banner p-3 p-md-3.5">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="d-flex align-items-center justify-content-center bg-danger text-white rounded-circle pulse-urgent" style="width: 44px; height: 44px; min-width: 44px;">
+                                <i class="bi bi-lightning-charge-fill fs-5"></i>
+                            </div>
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <h6 class="mb-0 fw-bold text-danger-emphasis">Mesa de Atención Prioritaria & Urgencias</h6>
+                                    <span class="badge bg-danger rounded-pill px-2.5 py-1 text-white shadow-sm fw-bold">
+                                        {{ contador_urgentes|default:0 }} Urgentes Disponibles
+                                    </span>
+                                </div>
+                                <p class="mb-0 small text-danger-emphasis opacity-85 mt-1">
+                                    Disponemos de <strong>{{ contador_urgentes|default:0 }}</strong> servicios calificados para atención de contingencia express con técnicos de guardia (tiempo de respuesta menor a 2 horas).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- CTA Urgente -->
+                        <div class="d-flex gap-2 align-self-start align-self-md-center">
+                            <a href="https://wa.me/56912345678?text=Hola,%20solicito%20atención%20urgente%20para%20un%20servicio%20técnico" target="_blank" rel="noopener" class="btn btn-danger btn-sm px-3 py-2 rounded-pill fw-semibold shadow-sm d-inline-flex align-items-center gap-1.5 text-nowrap">
+                                <i class="bi bi-whatsapp"></i>
+                                <span>Solicitar Urgencia</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Catálogo y Filtros -->
+<section class="py-5">
+    <div class="container">
+
+        <!-- Selector de Categorías -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    
+                    <!-- Grupo de Botones de Filtro -->
+                    {% with cat_act=request.GET.categoria|default:categoria_actual|default:categoria_seleccionada|default:"Todos" %}
+                    <div class="filter-btn-group" id="categoryFilterContainer">
+                        <!-- Todos -->
+                        <a href="{% url 'servicios' %}?categoria=Todos" class="filter-btn {% if cat_act == 'Todos' or not request.GET.categoria and not categoria_actual and not categoria_seleccionada %}active{% else %}text-secondary{% endif %}" data-filter="all">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Todos</span>
+                        </a>
+
+                        <!-- Hardware -->
+                        <a href="{% url 'servicios' %}?categoria=Hardware" class="filter-btn {% if cat_act == 'Hardware' %}active{% else %}text-secondary{% endif %}" data-filter="hardware">
+                            <i class="bi bi-motherboard-fill"></i>
+                            <span>Hardware</span>
+                        </a>
+
+                        <!-- Software -->
+                        <a href="{% url 'servicios' %}?categoria=Software" class="filter-btn {% if cat_act == 'Software' %}active{% else %}text-secondary{% endif %}" data-filter="software">
+                            <i class="bi bi-window-stack"></i>
+                            <span>Software</span>
+                        </a>
+
+                        <!-- Datos -->
+                        <a href="{% url 'servicios' %}?categoria=Datos" class="filter-btn {% if cat_act == 'Datos' %}active{% else %}text-secondary{% endif %}" data-filter="datos">
+                            <i class="bi bi-database-fill"></i>
+                            <span>Datos</span>
+                        </a>
+
+                        <!-- Redes -->
+                        <a href="{% url 'servicios' %}?categoria=Redes" class="filter-btn {% if cat_act == 'Redes' %}active{% else %}text-secondary{% endif %}" data-filter="redes">
+                            <i class="bi bi-router-fill"></i>
+                            <span>Redes</span>
+                        </a>
+                    </div>
+                    {% endwith %}
+
+                    <!-- Contador Informativo -->
+                    <div class="text-secondary small fw-medium">
+                        <i class="bi bi-check2-circle text-primary me-1"></i>
+                        <span>Precios claros en Pesos Chilenos (CLP)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cuadrícula Responsiva de Tarjetas -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="serviciosGrid">
+            {% for servicio in servicios %}
+            <div class="col service-card-wrapper" data-categoria="{{ servicio.categoria|lower }}" data-urgente="{% if servicio.urgente or servicio.es_urgente or servicio.prioridad == 'Urgente' or servicio.prioridad == 'urgente' %}true{% else %}false{% endif %}">
+                <div class="service-card {% if servicio.urgente or servicio.es_urgente or servicio.prioridad == 'Urgente' or servicio.prioridad == 'urgente' %}is-urgent{% endif %}">
+                    
+                    <div class="p-4 flex-grow-1 d-flex flex-column">
+                        <!-- Top Bar: Categoría & Etiqueta de Urgencia -->
+                        <div class="card-top-category">
+                            <!-- Badge de Categoría Dinámico -->
+                            {% if servicio.categoria|lower == 'hardware' %}
+                                <span class="badge badge-hardware rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-cpu"></i> Hardware
+                                </span>
+                            {% elif servicio.categoria|lower == 'software' %}
+                                <span class="badge badge-software rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-window-split"></i> Software
+                                </span>
+                            {% elif servicio.categoria|lower == 'datos' %}
+                                <span class="badge badge-datos rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-hdd-network"></i> Datos
+                                </span>
+                            {% elif servicio.categoria|lower == 'redes' %}
+                                <span class="badge badge-redes rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-router"></i> Redes
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary border rounded-pill px-3 py-1.5 fw-semibold">
+                                    {{ servicio.categoria }}
+                                </span>
+                            {% endif %}
+
+                            <!-- Etiqueta Especial Si es Urgente -->
+                            {% if servicio.urgente or servicio.es_urgente or servicio.prioridad == 'Urgente' or servicio.prioridad == 'urgente' %}
+                                <span class="badge bg-danger text-white rounded-pill px-2.5 py-1.5 shadow-sm d-inline-flex align-items-center gap-1">
+                                    <i class="bi bi-lightning-fill"></i> Urgente
+                                </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Icono Temático -->
+                        <div class="service-icon-wrapper">
+                            {% if servicio.icono %}
+                                <i class="bi {{ servicio.icono }}"></i>
+                            {% elif servicio.categoria|lower == 'hardware' %}
+                                <i class="bi bi-motherboard"></i>
+                            {% elif servicio.categoria|lower == 'software' %}
+                                <i class="bi bi-terminal"></i>
+                            {% elif servicio.categoria|lower == 'datos' %}
+                                <i class="bi bi-database-check"></i>
+                            {% elif servicio.categoria|lower == 'redes' %}
+                                <i class="bi bi-wifi"></i>
+                            {% else %}
+                                <i class="bi bi-gear-wide-connected"></i>
+                            {% endif %}
+                        </div>
+
+                        <!-- Título del Servicio -->
+                        <h3 class="card-title-service">
+                            {{ servicio.titulo|default:servicio.nombre }}
+                        </h3>
+
+                        <!-- Descripción -->
+                        <p class="card-text-desc">
+                            {{ servicio.descripcion }}
+                        </p>
+
+                        <!-- Tiempo Estimado si viene en la data -->
+                        {% if servicio.tiempo_estimado %}
+                        <div class="small text-muted mb-2 d-flex align-items-center gap-1">
+                            <i class="bi bi-stopwatch text-secondary"></i>
+                            <span>Tiempo aprox: <strong>{{ servicio.tiempo_estimado }}</strong></span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Footer de la Tarjeta con Precio en Pesos Chilenos -->
+                    <div class="card-price-section">
+                        <div>
+                            <span class="text-muted d-block small" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px;">Desde</span>
+                            <div class="d-flex align-items-baseline">
+                                <span class="price-amount formatted-clp" data-price="{{ servicio.precio }}">
+                                    {% if servicio.precio_formateado %}{{ servicio.precio_formateado }}{% else %}${{ servicio.precio }}{% endif %}
+                                </span>
+                                <span class="price-currency">CLP</span>
+                            </div>
+                        </div>
+
+                        <!-- Botón de Acción -->
+                        <button type="button" 
+                                class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1 btn-solicitar"
+                                data-bs-toggle="modal" 
+                                data-bs-target="#solicitarPresupuestoModal"
+                                data-servicio-nombre="{{ servicio.titulo|default:servicio.nombre }}"
+                                data-servicio-categoria="{{ servicio.categoria }}"
+                                data-servicio-precio="{{ servicio.precio }}">
+                            <span>Solicitar</span>
+                            <i class="bi bi-arrow-right-short fs-6"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            {% empty %}
+            <!-- Estado Vacío cuando no hay servicios en la categoría -->
+            <div class="col-12">
+                <div class="empty-state-box">
+                    <div class="text-secondary mb-3">
+                        <i class="bi bi-search fs-1 text-muted opacity-50"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">No se encontraron servicios técnicos</h4>
+                    <p class="text-secondary mx-auto mb-4" style="max-width: 460px;">
+                        Actualmente no hay servicios disponibles en la categoría seleccionada o los parámetros de búsqueda no coinciden.
+                    </p>
+                    <a href="{% url 'servicios' %}?categoria=Todos" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i> Ver Todos los Servicios
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- Modal de Solicitud de Servicio / Presupuesto -->
+<div class="modal fade" id="solicitarPresupuestoModal" tabindex="-1" aria-labelledby="solicitarModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="modal-header border-bottom-0 pb-0 pt-4 px-4">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="bg-primary-subtle text-primary p-2 rounded-circle">
+                        <i class="bi bi-pc-display-horizontal fs-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold" id="solicitarModalLabel">Solicitud de Servicio</h5>
+                        <p class="text-muted small mb-0">TechFix Soporte Computacional</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body px-4 py-4">
+                <form id="solicitudForm" onsubmit="event.preventDefault(); alert('¡Gracias! Tu solicitud ha sido registrada correctamente. Un técnico se contactará a la brevedad.'); bootstrap.Modal.getInstance(document.getElementById('solicitarPresupuestoModal')).hide();">
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary">Servicio Seleccionado</label>
+                        <input type="text" class="form-control bg-light" id="modalServicioNombre" value="Servicio General de Diagnóstico" readonly>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-secondary">Categoría</label>
+                            <input type="text" class="form-control bg-light" id="modalServicioCategoria" value="General" readonly>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-secondary">Valor Estimado</label>
+                            <input type="text" class="form-control bg-light" id="modalServicioPrecio" value="A convenir" readonly>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary" for="nombreCliente">Nombre Completo</label>
+                        <input type="text" class="form-control" id="nombreCliente" placeholder="Ej: Carlos Silva" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-secondary" for="telefonoCliente">Teléfono o WhatsApp</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-secondary">+56 9</span>
+                            <input type="tel" class="form-control" id="telefonoCliente" placeholder="1234 5678" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold text-secondary" for="detalleProblema">Descripción del Problema o Síntoma</label>
+                        <textarea class="form-control" id="detalleProblema" rows="3" placeholder="Describe brevemente la falla de tu equipo..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2.5 fw-semibold shadow-sm">
+                            <i class="bi bi-send-fill me-1"></i> Confirmar Solicitud de Servicio
+                        </button>
+                        <button type="button" class="btn btn-link text-secondary text-decoration-none small" data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Formateador de moneda en pesos chilenos (CLP) con puntos de miles (ej: 25000 -> $25.000)
+        function formatCLP(value) {
+            if (!value) return '$0';
+            // Si ya viene con signo peso o formato de texto, limpiarlo para formatearlo limpiamente
+            let cleanVal = value.toString().replace(/[^0-9]/g, '');
+            if (!cleanVal) return value;
+            let num = parseInt(cleanVal, 10);
+            return '$' + num.toLocaleString('es-CL');
+        }
+
+        // Aplicar formato a todas las etiquetas de precio
+        document.querySelectorAll('.formatted-clp').forEach(function(el) {
+            let raw = el.getAttribute('data-price') || el.textContent.trim();
+            el.textContent = formatCLP(raw);
+        });
+
+        // Configurar modal de solicitud con la información de la tarjeta seleccionada
+        const modalEl = document.getElementById('solicitarPresupuestoModal');
+        const modalNombre = document.getElementById('modalServicioNombre');
+        const modalCategoria = document.getElementById('modalServicioCategoria');
+        const modalPrecio = document.getElementById('modalServicioPrecio');
+
+        document.querySelectorAll('.btn-solicitar').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const nombre = this.getAttribute('data-servicio-nombre') || 'Servicio Técnico';
+                const categoria = this.getAttribute('data-servicio-categoria') || 'General';
+                const precio = this.getAttribute('data-servicio-precio') || '0';
+
+                if (modalNombre) modalNombre.value = nombre;
+                if (modalCategoria) modalCategoria.value = categoria;
+                if (modalPrecio) modalPrecio.value = formatCLP(precio) + ' CLP';
+            });
+        });
+
+        // Soporte de filtrado interactivo suave en cliente si se navega sin recarga
+        const filterButtons = document.querySelectorAll('#categoryFilterContainer .filter-btn');
+        const cards = document.querySelectorAll('.service-card-wrapper');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Si el enlace tiene un href con ?categoria, Django maneja la recarga del servidor.
+                // Esta lógica client-side provee feedback inmediato si se usa en modo SPA.
+                const filter = this.getAttribute('data-filter');
+                if (!filter) return;
+
+                // Marcar activo visualmente
+                filterButtons.forEach(b => {
+                    b.classList.remove('active');
+                    b.classList.add('text-secondary');
+                });
+                this.classList.add('active');
+                this.classList.remove('text-secondary');
+            });
+        });
+    });
+</script>
+{% endblock %}
